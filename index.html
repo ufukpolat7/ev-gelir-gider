@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="tr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ev Bütçesi</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" type="text/css" href="https://cdn.jsdelivr.net/npm/toastify-js/src/toastify.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script type="text/javascript" src="https://cdn.jsdelivr.net/npm/toastify-js"></script>
+</head>
+
+<body>
+
+    <div class="ana-kutu">
+        <h1>Ev Bütçesi 🏠</h1>
+
+        <div id="giris">
+            <input id="email" type="email" placeholder="E-posta Adresiniz">
+            <input id="password" type="password" placeholder="Şifreniz">
+            <button id="btnSignin">Giriş Yap</button>
+            <div id="setPasswordBox" style="display:none; margin-top:10px;">
+                <input id="newPassword" type="password" placeholder="Yeni Şifre">
+                <button id="btnSetPassword" class="secondary-btn">Şifre Kaydet</button>
+            </div>
+        </div>
+
+        <div id="app" style="display: none;">
+            <div style="text-align:right; margin-bottom:10px;">
+                <button id="btnSignout"
+                    style="width:auto; background:#e74c3c; padding:8px 15px; font-size:12px;">Çıkış</button>
+            </div>
+
+            <h3>Harcama Ekle</h3>
+            <input id="title" type="text" placeholder="Ne alındı? (Ör: Kira, Market)">
+            <select id="category">
+                <option value="" disabled selected>Kategori Seçin</option>
+                <option value="Market">🛒 Market</option>
+                <option value="Fatura">💡 Fatura</option>
+                <option value="Kira">🏠 Kira</option>
+                <option value="Eğlence">🎉 Eğlence</option>
+                <option value="Ulaşım">🚕 Ulaşım</option>
+                <option value="Diğer">📦 Diğer</option>
+            </select>
+            <input id="amount" type="number" placeholder="Tutar (TL)">
+            <input id="note" type="text" placeholder="Not (Opsiyonel)">
+
+            <div id="kiminIcinAlani" style="text-align:left; margin-bottom:15px;">
+            </div>
+
+            <div style="display:flex; gap:10px;">
+                <button id="btnAdd" style="flex:1;">Kaydet</button>
+                <button id="btnCancelEdit" style="flex:1; background:#95a5a6; display:none;">İptal</button>
+            </div>
+
+            <div class="grafik-kutusu">
+                <h3>Kim Kime Borçlu?</h3>
+                <div id="borcDurumu"></div>
+                <div style="width:100%; margin:20px auto;">
+                    <canvas id="myChart"></canvas>
+                </div>
+                <div style="width:100%; margin:40px auto; padding-top:20px; border-top:1px dashed #ddd;">
+                    <h3>Harcama Dağılımı 📊</h3>
+                    <canvas id="categoryChart"></canvas>
+                </div>
+            </div>
+
+            <h3>Geçmiş İşlemler</h3>
+
+            <div style="display:flex; justify-content:space-between; margin-bottom:10px;">
+                <select id="dateFilter" style="width:70%; padding:8px; border-radius:8px; border:1px solid #ddd;">
+                    <option value="all">Tüm Zamanlar</option>
+                    <option value="thisMonth" selected>Bu Ay</option>
+                    <option value="lastMonth">Geçen Ay</option>
+                </select>
+                <button id="btnRefresh" class="secondary-btn" style="width:25%; margin:0; padding:8px;">Yenile</button>
+            </div>
+
+            <div id="loadingSpinner" style="text-align:center; padding:20px; display:none;">
+                <div class="spinner"></div>
+                <p style="color:#666; font-size:12px;">Yükleniyor...</p>
+            </div>
+
+            <ul id="list"></ul>
+        </div>
+    </div>
+
+    <script type="module" src="app.js"></script>
+
+</body>
+
+</html>

@@ -1,0 +1,224 @@
+/* GENEL AYARLAR */
+* {
+    box-sizing: border-box;
+    /* Kutular padding ekleyince şişmesin */
+}
+
+body {
+    margin: 0;
+    font-family: 'Inter', 'Segoe UI', sans-serif;
+    /* Modern yazı tipi */
+    background: linear-gradient(135deg, #d2fbff 0%, #43bef6 100%);
+    /* Arka plan rengi */
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    min-height: 100vh;
+    padding-top: 40px;
+    color: #333;
+}
+
+/* ANA KART (Beyaz Kutu) */
+.ana-kutu {
+    background-color: #ffffff;
+    width: 92%;
+    /* Mobilde kenarlara yakın olsun */
+    max-width: 450px;
+    /* Bilgisayarda çok yayılmasın */
+    border-radius: 24px;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.1);
+    /* Yumuşak gölge */
+    padding: 30px 25px;
+    text-align: center;
+    margin-bottom: 40px;
+}
+
+h1,
+h2,
+h3 {
+    color: #2c3e50;
+    margin-bottom: 20px;
+}
+
+/* INPUTLAR (Yazı Kutuları) */
+input[type="text"],
+input[type="number"],
+input[type="password"],
+input[type="text"],
+input[type="number"],
+input[type="password"],
+input[type="email"],
+select {
+    width: 100%;
+    padding: 14px 16px;
+    margin-bottom: 15px;
+    border: 1px solid #e1e5ee;
+    border-radius: 12px;
+    background-color: #f8faff;
+    font-size: 16px;
+    /* Telefondan girerken zoom yapmasını engeller */
+    outline: none;
+    transition: all 0.3s ease;
+    caret-color: transparent;
+}
+
+input:focus {
+    border-color: #43bef6;
+    background-color: #fff;
+    box-shadow: 0 0 0 4px rgba(67, 190, 246, 0.15);
+}
+
+/* BUTONLAR */
+button {
+    width: 100%;
+    padding: 16px;
+    margin-top: 10px;
+    margin-bottom: 10px;
+    background: linear-gradient(135deg, #43bef6 0%, #2980b9 100%);
+    color: white;
+    font-weight: 600;
+    font-size: 16px;
+    border: none;
+    border-radius: 12px;
+    cursor: pointer;
+    box-shadow: 0 10px 20px rgba(67, 190, 246, 0.3);
+    transition: transform 0.2s;
+}
+
+button:active {
+    transform: scale(0.98);
+    /* Tıklama efekti */
+}
+
+/* İKİNCİL BUTON (Yenile gibi) */
+.secondary-btn {
+    background: #eef2f7;
+    color: #555;
+    box-shadow: none;
+}
+
+.secondary-btn:hover {
+    background: #e0e5eb;
+}
+
+
+
+/* LİSTE TASARIMI */
+ul {
+    list-style-type: none;
+    padding: 0;
+    text-align: left;
+}
+
+li {
+    background: #f9f9f9;
+    margin-bottom: 8px;
+    padding: 12px;
+    border-radius: 8px;
+    font-size: 14px;
+    border-left: 4px solid #43bef6;
+}
+
+/* GRAFİK ALANI */
+.grafik-kutusu {
+    margin: 30px auto;
+}
+
+/* RADIO BUTTON (SEÇİM) GRUBU */
+.radio-group {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 20px;
+    background: #f8faff;
+    padding: 10px;
+    border-radius: 12px;
+    border: 1px solid #e1e5ee;
+}
+
+.radio-item {
+    flex: 1;
+    position: relative;
+    cursor: pointer;
+}
+
+.radio-item input {
+    position: absolute;
+    opacity: 0;
+    cursor: pointer;
+}
+
+.radio-item span {
+    display: block;
+    text-align: center;
+    padding: 10px 5px;
+    background: white;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    font-size: 14px;
+    color: #555;
+    transition: all 0.2s;
+}
+
+/* Seçilince Renk Değişsin */
+.radio-item input:checked+span {
+    background: #43bef6;
+    color: white;
+    border-color: #43bef6;
+    font-weight: bold;
+    box-shadow: 0 4px 10px rgba(67, 190, 246, 0.3);
+}
+
+
+/* LİSTE KUTUSUNU SINIRLA VE KAYDIRMA ÇUBUĞU EKLE */
+#list {
+    max-height: 400px;
+    /* Maksimum yükseklik (bunu artırıp azaltabilirsin) */
+    overflow-y: auto;
+    /* Veri taşarsa dikey scroll çıksın */
+    border: 1px solid #eee;
+    /* Etrafına ince bir çizgi */
+    border-radius: 12px;
+    padding: 10px;
+    background: #fff;
+    margin-top: 10px;
+}
+
+/* Scroll Çubuğunu Güzelleştirelim (Opsiyonel - Daha şık durur) */
+#list::-webkit-scrollbar {
+    width: 8px;
+}
+
+#list::-webkit-scrollbar-track {
+    background: #f1f1f1;
+    border-radius: 10px;
+}
+
+#list::-webkit-scrollbar-thumb {
+    background: #ccc;
+    border-radius: 10px;
+}
+
+#list::-webkit-scrollbar-thumb:hover {
+    background: #aaa;
+}
+
+/* YÜKLENİYOR SPINNER */
+.spinner {
+    width: 40px;
+    height: 40px;
+    margin: 0 auto;
+    border: 4px solid #f3f3f3;
+    border-top: 4px solid #3498db;
+    border-radius: 50%;
+    animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+    0% {
+        transform: rotate(0deg);
+    }
+
+    100% {
+        transform: rotate(360deg);
+    }
+}
